@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            color: white;
+        }
+
+        ul {
+            padding: 30px;
+
+        }
+
+        .lt{
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+    <ul>
+        <li>apple</li>
+        <li>orange</li>
+        <li>mango</li>
+        <li>banana</li>
+        <li>blackbeery</li>
+    </ul>
+
+    <script>
+        let ul = document.querySelector("ul");
+        ul.addEventListener("click", function (dets){
+            dets.target.classList.toggle("lt");
+        });
+    </script>
+</body>
+
+</html>

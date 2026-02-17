@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: larger;
+        }
+
+        body {
+            background-color: rgb(66, 57, 57);
+            /* line-height: 5; */
+            display: flex;
+            height: 530px;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .container {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+        }
+
+        input {
+            display: none;
+        }
+
+        #btn {
+            background-color: rgb(41, 97, 80);
+            border: 1px dotted black;
+            border-radius: 18px;
+            width: auto;
+            padding: 7px;
+
+        }
+
+        #btn:hover {
+            background-color: rgb(1, 31, 43);
+            color: rgb(70, 84, 95);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <input id="fileinp" type="file">
+        <div id="btn">
+            input-file
+        </div>
+    </div>
+    <script>
+        let btn = document.querySelector("#btn");
+        let fileinp = document.querySelector("#fileinp");
+        btn.addEventListener("click", function () {
+            fileinp.click();
+        });
+        fileinp.addEventListener("change",function(dets){
+           const file=dets.target.files[0];
+           if(file){
+            btn.textContent=file.name;
+           }
+           else{
+            btn.textContent="yur cancel the file plz select the filez";
+           }
+        });
+    </script>
+</body>
+
+</html>

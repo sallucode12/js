@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Portfolio</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#0f0f14;
+  color:#fff;
+  scroll-behavior:smooth;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  background:rgba(15,15,20,.8);
+  backdrop-filter:blur(10px);
+  z-index:999;
+}
+nav a{
+  color:#fff;
+  margin-left:20px;
+  text-decoration:none;
+  font-weight:500;
+}
+nav a:hover{color:#00f2fe}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero h1{
+  font-size:3rem;
+}
+.hero span{
+  background:linear-gradient(90deg,#00f2fe,#4facfe);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  margin:15px 0 30px;
+  opacity:.8;
+}
+.btn{
+  padding:12px 30px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#00f2fe,#4facfe);
+  border:none;
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.05);}
+
+/* ===== SECTION ===== */
+section{
+  padding:100px 8%;
+}
+h2{
+  text-align:center;
+  font-size:2.2rem;
+  margin-bottom:60px;
+}
+
+/* ===== SKILLS ===== */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.skill{
+  background:#16161d;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  transition:.3s;
+}
+.skill:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px rgba(0,242,254,.15);
+}
+
+/* ===== PROJECTS ===== */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.project{
+  background:#16161d;
+  padding:25px;
+  border-radius:18px;
+  transition:.3s;
+}
+.project:hover{
+  transform:translateY(-10px);
+}
+.project a{
+  display:inline-block;
+  margin-top:15px;
+  color:#00f2fe;
+  text-decoration:none;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+  text-align:center;
+}
+.contact p{opacity:.8}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.6;
+  font-size:.9rem;
+}
+
+/* ===== ANIMATION ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <strong>⚡ Portfolio</strong>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <h1>Hi, I'm <span>Frontend Developer</span></h1>
+    <p>I build clean UI, animations & modern web experiences</p>
+    <button class="btn">View Projects</button>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="reveal">Skills</h2>
+  <div class="skills">
+    <div class="skill reveal">HTML5 & CSS3</div>
+    <div class="skill reveal">JavaScript (ES6)</div>
+    <div class="skill reveal">UI / UX Design</div>
+    <div class="skill reveal">Responsive Design</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="reveal">Projects</h2>
+  <div class="projects">
+    <div class="project reveal">
+      <h3>Animated Portfolio</h3>
+      <p>Modern portfolio with animations</p>
+      <a href="#">Live Demo</a>
+    </div>
+    <div class="project reveal">
+      <h3>Login Form UI</h3>
+      <p>Animated login & validation</p>
+      <a href="#">Live Demo</a>
+    </div>
+    <div class="project reveal">
+      <h3>CSS Loaders</h3>
+      <p>Pure CSS animation collection</p>
+      <a href="#">Live Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="reveal">Contact</h2>
+  <p>Email: yourname@email.com</p>
+  <p>Instagram: @yourhandle</p>
+</section>
+
+<footer>
+  © 2026 | Built with ❤️ HTML CSS JS
+</footer>
+
+<script>
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+  reveals.forEach(r=>{
+    const top=r.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){
+      r.classList.add("active");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
